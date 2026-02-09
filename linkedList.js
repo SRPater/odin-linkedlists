@@ -73,12 +73,12 @@ export default class LinkedList {
       if (!current) return undefined;
     }
 
-    return current.value;
+    return current;
   }
 
   pop() {
     if (!this.first) return undefined;
-    
+
     const popped = this.first;
 
     if (popped) {
@@ -127,5 +127,42 @@ export default class LinkedList {
     }
 
     return string;
+  }
+
+  insertAt(index, ...values) {
+    if (index < 0 || index > this.size()) {
+      throw new RangeError("Index is out of bounds!");
+    }
+
+    let prev = index === 0 ? null : this.at(index - 1);
+    let next = this.at(index);
+
+    values.forEach((value) => {
+      const node = new Node(value);
+
+      if (!prev) {
+        this.first = node;
+      } else {
+        prev.nextNode = node;
+      }
+
+      node.nextNode = next;
+      prev = node;
+    });
+  }
+
+  removeAt(index) {
+    if (index < 0 || index > this.size()) {
+      throw new RangeError("Index is out of bounds!");
+    }
+
+    const prev = index === 0 ? null : this.at(index - 1);
+    const next = this.at(index + 1) || null;
+
+    if (!prev) {
+      this.pop();
+    } else {
+      prev.nextNode = next;
+    }
   }
 }

@@ -32,8 +32,11 @@ console.log(`Size: ${list.size()}, head: ${list.head()}, tail: ${list.tail()}`);
 console.log(`List: ${list.toString()}`);
 console.log("");
 
-console.log(`Value at existing index 3: ${list.at(3)}`);
-console.log(`Value at non-existing index 17: ${list.at(17)}`);
+console.log(`Value at existing index 3: ${list.at(3).value}`);
+console.log(
+  `Value at non-existing index 17: ` +
+  `${list.at(17) ? list.at(17).value : undefined}`
+);
 console.log("");
 
 console.log(`Popping item: ${list.pop()}`);
@@ -46,3 +49,13 @@ console.log("");
 
 console.log(`Index of existing value "parrot": ${list.findIndex("parrot")}`);
 console.log(`Index of non-existing value "cow": ${list.findIndex("cow")}`);
+console.log("");
+
+console.log("Inserting 'sheep' and 'cow' at index 3");
+list.insertAt(3, "sheep", "cow");
+console.log(`List: ${list.toString()}`);
+console.log("");
+
+console.log("Removing node at index 5");
+list.removeAt(5);
+console.log(`List: ${list.toString()}`);

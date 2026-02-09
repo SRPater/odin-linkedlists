@@ -35,6 +35,7 @@ export default class LinkedList {
     let count = 0;
 
     if (this.first) {
+      count++;
       let current = this.first;
 
       while (current.nextNode) {
@@ -63,6 +64,8 @@ export default class LinkedList {
   }
 
   at(index) {
+    if (!this.first) return undefined;
+
     let current = this.first;
 
     for (let i = 0; i < index; i++) {
@@ -70,10 +73,12 @@ export default class LinkedList {
       if (!current) return undefined;
     }
 
-    return current;
+    return current.value;
   }
 
   pop() {
+    if (!this.first) return undefined;
+    
     const popped = this.first;
 
     if (popped) {
